@@ -1,4 +1,4 @@
-function Keyboard({ onKeyPress }) {
+function Keyboard({ onKeyPress, keyStatuses = {} }) {
   const rows = [
     "QWERTYUIOP",
     "ASDFGHJKL",
@@ -12,6 +12,7 @@ function Keyboard({ onKeyPress }) {
           {row.split("").map((letter) => (
             <button
               key={letter}
+              className={keyStatuses[letter] || ""}
               onClick={() => onKeyPress(letter)}
             >
               {letter}
