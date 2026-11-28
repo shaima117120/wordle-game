@@ -69,6 +69,21 @@ function App() {
     setGameStatus("IN_PROGRESS");
   }
 
+  // Color status for each on-screen key
+  const keyStatuses = {};
+  pastGuesses.forEach((word, i) => {
+    word.split("").forEach((letter, j) => {
+      const status = results[i][j];
+      if (status === "correct") {
+        keyStatuses[letter] = "correct";
+      } else if (status === "present" && keyStatuses[letter] !== "correct") {
+        keyStatuses[letter] = "present";
+      } else if (!keyStatuses[letter]) {
+        keyStatuses[letter] = "absent";
+      }
+    });
+  });
+
   return (
     <div className="app">
       <h1>WORDLE</h1>
@@ -78,7 +93,7 @@ function App() {
         results={results}
       />
 
-      <Keyboard onKeyPress={handleKeyPress} />
+      <Keyboard onKeyPress={handleKeyPress} keyStatuses={keyStatuses} />
 
       {gameStatus === "WON" && (
         <div className="game-message">
